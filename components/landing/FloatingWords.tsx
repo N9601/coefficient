@@ -55,7 +55,7 @@ export default function FloatingWords() {
       const left = clamp(random(2, 98), 2, 98);
       const top = clamp(random(6, 94), 6, 94);
       const fontSize = Math.round(random(12, 26));
-      const opacity = Number(random(0.08, 0.18).toFixed(2));
+      const opacity = Number(random(0.12, 0.24).toFixed(2));
       const delay = Number(random(0, 2.5).toFixed(2));
       const duration = Number(random(6.5, 12).toFixed(2));
       const blur = Math.random() < 0.35;
@@ -97,7 +97,7 @@ export default function FloatingWords() {
             fontSize: `${item.fontSize}px`,
             filter: item.blur ? 'blur(0.4px)' : 'none',
           }}
-          className="absolute select-none whitespace-nowrap font-medium tracking-wide text-blue-950"
+          className="absolute select-none whitespace-nowrap font-medium tracking-wide text-blue-950/90 mix-blend-multiply"
         >
           {item.word}
         </motion.span>
