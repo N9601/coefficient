@@ -2,8 +2,6 @@
 
 import Link from 'next/link';
 import { BookOpenCheck, ChevronRight, Crosshair, House, LibraryBig, Sparkles, Wand2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
-import { scoreSentence } from '../../lib/forge';
 import type { CoefficientWord } from '../../types';
 
 export default function HomeClient({
@@ -17,24 +15,6 @@ export default function HomeClient({
   librarySizeLabel: string;
   spotlight: CoefficientWord[];
 }) {
-  const wordPool = useMemo(() => {
-    const map = new Map<string, CoefficientWord>();
-    for (const w of [...dailyWords, ...spotlight]) map.set(w.id, w);
-    return Array.from(map.values());
-  }, [dailyWords, spotlight]);
-
-  const [sentenceWordId, setSentenceWordId] = useState<string>(wordPool[0]?.id ?? '');
-  const [sentenceText, setSentenceText] = useState('');
-
-  const sentenceWord = useMemo(
-    () => wordPool.find((w) => w.id === sentenceWordId) ?? wordPool[0],
-    [sentenceWordId, wordPool],
-  );
-
-  const sentenceResult = sentenceWord
-    ? scoreSentence(sentenceText, sentenceWord)
-    : { ok: false, message: 'Pick a word to begin.' };
-
   return (
     <main className="min-h-screen bg-transparent px-4 py-10">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
@@ -136,63 +116,6 @@ export default function HomeClient({
                 </span>
                 <ChevronRight className="h-4 w-4 text-rose-700" />
               </Link>
-            </div>
-
-            <div className="mt-4 rounded-2xl border border-rose-200 bg-gradient-to-br from-white to-rose-50 p-5 shadow-md">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-rose-700">Sentence Rep</p>
-                  <p className="mt-1 text-sm font-medium text-gray-900">
-                    Use <span className="font-semibold uppercase text-rose-700">{sentenceWord?.word}</span> in a real sentence.
-                  </p>
-                  <p className="mt-1 text-sm text-gray-600">{sentenceWord?.definition}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (wordPool.length === 0) return;
-                    const next = wordPool[Math.floor(Math.random() * wordPool.length)];
-                    setSentenceWordId(next.id);
-                    setSentenceText('');
-                  }}
-                  className="rounded-xl border border-rose-200 bg-white px-3 py-2 text-sm font-semibold text-rose-800 transition hover:bg-rose-50 active:scale-[0.99]"
-                >
-                  New word
-                </button>
-              </div>
-
-              <textarea
-                value={sentenceText}
-                onChange={(e) => setSentenceText(e.target.value)}
-                placeholder={`Write a sentence using "${sentenceWord?.word}"...`}
-                className="mt-4 h-24 w-full resize-none rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none ring-rose-500 transition focus:ring-2"
-              />
-
-              <div
-                className={`mt-3 rounded-xl border px-4 py-3 ${
-                  sentenceResult.ok ? 'border-emerald-200 bg-emerald-50' : 'border-rose-200 bg-white'
-                }`}
-              >
-                <p className={`text-sm font-semibold ${sentenceResult.ok ? 'text-emerald-800' : 'text-rose-800'}`}>
-                  {sentenceResult.message}
-                </p>
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSentenceText('')}
-                  className="rounded-xl border border-rose-200 bg-white px-3 py-2 text-sm font-semibold text-rose-800 transition hover:bg-rose-50 active:scale-[0.99]"
-                >
-                  Clear
-                </button>
-                <Link
-                  href="/forge"
-                  className="rounded-xl bg-rose-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-rose-700 active:scale-[0.99]"
-                >
-                  Open Forge
-                </Link>
-              </div>
             </div>
           </div>
 
