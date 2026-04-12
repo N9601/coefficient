@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useMemo } from 'react';
 
 type FloatingItem = {
   id: string;
@@ -44,13 +44,34 @@ const WORDS = [
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
-export default function FloatingWords() {
-  const [items] = useState<FloatingItem[]>(() => {
-    const random = (min: number, max: number) => min + Math.random() * (max - min);
-    const shuffled = [...WORDS].sort(() => Math.random() - 0.5);
+const mulberry32 = (seed: number) => {
+  let t = seed >>> 0;
+  return () => {
+    t += 0x6d2b79f5;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+const shuffle = <T,>(items: T[], rnd: () => number): T[] => {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rnd() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+
+export default function FloatingWords({ seed }: { seed: number }) {
+  const items = useMemo<FloatingItem[]>(() => {
+    // Deterministic (seeded) placement prevents SSR/CSR hydration mismatches.
+    const rnd = mulberry32(seed);
+    const random = (min: number, max: number) => min + rnd() * (max - min);
+    const shuffled = shuffle(WORDS, rnd);
     const count = 28;
 
-    const nextItems = Array.from({ length: count }, (_, index) => {
+    return Array.from({ length: count }, (_, index) => {
       const word = shuffled[index % shuffled.length];
       const left = clamp(random(2, 98), 2, 98);
       const top = clamp(random(6, 94), 6, 94);
@@ -58,7 +79,7 @@ export default function FloatingWords() {
       const opacity = Number(random(0.12, 0.24).toFixed(2));
       const delay = Number(random(0, 2.5).toFixed(2));
       const duration = Number(random(6.5, 12).toFixed(2));
-      const blur = Math.random() < 0.35;
+      const blur = rnd() < 0.35;
       return {
         id: `${word}-${index}-${Math.round(left * 10)}-${Math.round(top * 10)}`,
         word,
@@ -71,8 +92,7 @@ export default function FloatingWords() {
         blur,
       };
     });
-    return nextItems;
-  });
+  }, [seed]);
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
