@@ -1,172 +1,29 @@
-'use client';
-
-import Link from 'next/link';
-import { useMemo } from 'react';
-import { BookOpenCheck, ChevronRight, Crosshair, House, LibraryBig, Sparkles, Wand2 } from 'lucide-react';
-import { getDailySpotlightWords, getDailyVariables } from '../../lib/dailyWords';
+import HomeClient from './HomeClient';
+import { getDailyVariables } from '../../lib/dailyWords';
 import { WORD_BANK } from '../../lib/wordBank';
 import { formatCountPlus } from '../../lib/format';
 
+export const dynamic = 'force-dynamic';
+
 const normalize = (value: string): string => value.toLowerCase().replace(/[^a-z]/g, '');
 
+const pickSpotlight = (count: number) => {
+  const shuffled = [...WORD_BANK].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+};
+
 export default function HomePage() {
-  const dailyWords = useMemo(() => getDailyVariables(), []);
-  const deckLength = dailyWords.length > 0 ? normalize(dailyWords[0].word).length : 0;
-  const spotlight = useMemo(() => getDailySpotlightWords(3), []);
+  const dailyWords = getDailyVariables();
+  const deckLength = dailyWords.length ? normalize(dailyWords[0].word).length : 0;
+  const spotlight = pickSpotlight(3);
 
   return (
-    <main className="min-h-screen bg-transparent px-4 py-10">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
-        <section className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-md backdrop-blur">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium uppercase tracking-wide text-blue-600">Home</p>
-              <h1 className="mt-1 text-3xl font-semibold text-gray-900">Your Daily Lexicon Loop</h1>
-              <p className="mt-2 text-sm text-gray-600">
-                Complete the learning deck first, then test your memory in the matrix.
-              </p>
-            </div>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-white"
-            >
-              <House className="h-4 w-4" />
-              Landing
-            </Link>
-          </div>
-        </section>
-
-        <section className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl border border-blue-200 bg-white/80 p-6 shadow-md backdrop-blur">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Today&apos;s Word Length</p>
-            <p className="mt-2 text-3xl font-semibold text-gray-900">{deckLength || '—'}</p>
-            <p className="mt-1 text-sm text-gray-600">Matrix guesses match this length.</p>
-          </div>
-          <div className="rounded-2xl border border-emerald-200 bg-white/80 p-6 shadow-md backdrop-blur">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Library Size</p>
-            <p className="mt-2 text-3xl font-semibold text-gray-900">{formatCountPlus(WORD_BANK.length, 250)}</p>
-            <p className="mt-1 text-sm text-gray-600">Seed words for daily decks.</p>
-          </div>
-          <div className="rounded-2xl border border-indigo-200 bg-white/80 p-6 shadow-md backdrop-blur">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Today&apos;s Deck</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {dailyWords.map((entry) => (
-                <span
-                  key={entry.id}
-                  className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium uppercase tracking-wide text-gray-700"
-                >
-                  {entry.word}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="grid gap-4 md:grid-cols-[1fr_360px]">
-          <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-xl backdrop-blur">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="max-w-xl">
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Quick Actions</p>
-                <h2 className="mt-2 text-2xl font-semibold text-gray-900">Pick a mode</h2>
-                <p className="mt-2 text-sm text-gray-600">
-                  Recognition → recall → usage. Keep sessions short and consistent.
-                </p>
-              </div>
-              <Sparkles className="h-5 w-5 text-blue-600" />
-            </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <Link
-                href="/learn"
-                className="inline-flex items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-gradient-to-br from-white to-blue-50 px-4 py-4 text-sm font-semibold text-gray-900 shadow-md transition hover:-translate-y-0.5"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <BookOpenCheck className="h-4 w-4 text-blue-700" />
-                  Swipe Deck
-                </span>
-                <ChevronRight className="h-4 w-4 text-blue-700" />
-              </Link>
-              <Link
-                href="/matrix"
-                className="inline-flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-50 px-4 py-4 text-sm font-semibold text-gray-900 shadow-md transition hover:-translate-y-0.5"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Crosshair className="h-4 w-4 text-emerald-700" />
-                  Lekto Matrix
-                </span>
-                <ChevronRight className="h-4 w-4 text-emerald-700" />
-              </Link>
-              <Link
-                href="/library"
-                className="inline-flex items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-gradient-to-br from-white to-indigo-50 px-4 py-4 text-sm font-semibold text-gray-900 shadow-md transition hover:-translate-y-0.5"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <LibraryBig className="h-4 w-4 text-indigo-700" />
-                  Library
-                </span>
-                <ChevronRight className="h-4 w-4 text-indigo-700" />
-              </Link>
-              <Link
-                href="/forge"
-                className="inline-flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-gradient-to-br from-white to-rose-50 px-4 py-4 text-sm font-semibold text-gray-900 shadow-md transition hover:-translate-y-0.5"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Wand2 className="h-4 w-4 text-rose-700" />
-                  Sentence Forge
-                </span>
-                <ChevronRight className="h-4 w-4 text-rose-700" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-xl backdrop-blur">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Spotlight</p>
-            <h2 className="mt-2 text-xl font-semibold text-gray-900">Three words to remember</h2>
-            <div className="mt-4 space-y-3">
-              {spotlight.map((entry) => (
-                <div key={entry.id} className="rounded-xl border border-gray-200 bg-gray-50 p-4">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <p className="text-sm font-semibold uppercase tracking-wide text-gray-900">{entry.word}</p>
-                    <span className="text-xs font-semibold uppercase tracking-wide text-blue-700">{entry.partOfSpeech}</span>
-                  </div>
-                  <p className="mt-2 text-sm text-gray-700">{entry.definition}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="grid gap-4 md:grid-cols-2">
-          <article className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-xl backdrop-blur">
-            <BookOpenCheck className="h-5 w-5 text-blue-600" />
-            <h2 className="mt-3 text-2xl font-semibold text-gray-900">Swipe Deck</h2>
-            <p className="mt-2 text-sm text-gray-600">
-              Review 5 advanced words and mark each one as understood or needs review.
-            </p>
-            <Link
-              href="/learn"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
-            >
-              Start Learning
-              <ChevronRight className="h-4 w-4" />
-            </Link>
-          </article>
-
-          <article className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-xl backdrop-blur">
-            <Crosshair className="h-5 w-5 text-blue-600" />
-            <h2 className="mt-3 text-2xl font-semibold text-gray-900">Lekto Matrix</h2>
-            <p className="mt-2 text-sm text-gray-600">
-              Guess the hidden daily word chosen from the same 5 words you just studied.
-            </p>
-            <Link
-              href="/matrix"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
-            >
-              Open Matrix
-              <ChevronRight className="h-4 w-4" />
-            </Link>
-          </article>
-        </section>
-      </div>
-    </main>
+    <HomeClient
+      dailyWords={dailyWords}
+      deckLength={deckLength}
+      librarySizeLabel={formatCountPlus(WORD_BANK.length, 250)}
+      spotlight={spotlight}
+    />
   );
 }
+
