@@ -58,9 +58,6 @@ export default function Footer() {
               <a className="block text-gray-700 hover:text-gray-900" href="https://github.com/N9601" target="_blank" rel="noreferrer">
                 GitHub
               </a>
-              <Link className="block text-gray-700 hover:text-gray-900" href="/about">
-                About the builder
-              </Link>
             </div>
           </div>
         </div>
