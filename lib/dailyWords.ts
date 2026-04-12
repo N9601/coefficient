@@ -54,3 +54,9 @@ export const getDailySecretWord = (dailyWords: DailyVariables, date: Date = new 
   const seed = toDaySeed(date);
   return dailyWords[seed % dailyWords.length];
 };
+
+export const getDailySpotlightWords = (count: number, date: Date = new Date()): CoefficientWord[] => {
+  const seed = toDaySeed(date) + 1337;
+  const rotated = rotateBank(seed, WORD_BANK);
+  return rotated.slice(0, Math.max(0, count));
+};

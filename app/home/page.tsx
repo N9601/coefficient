@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { BookOpenCheck, ChevronRight, Crosshair, House, LibraryBig, Sparkles, Wand2 } from 'lucide-react';
-import { getDailyVariables } from '../../lib/dailyWords';
+import { getDailySpotlightWords, getDailyVariables } from '../../lib/dailyWords';
 import { WORD_BANK } from '../../lib/wordBank';
 
 const normalize = (value: string): string => value.toLowerCase().replace(/[^a-z]/g, '');
@@ -11,7 +11,7 @@ const normalize = (value: string): string => value.toLowerCase().replace(/[^a-z]
 export default function HomePage() {
   const dailyWords = useMemo(() => getDailyVariables(), []);
   const deckLength = dailyWords.length > 0 ? normalize(dailyWords[0].word).length : 0;
-  const spotlight = useMemo(() => WORD_BANK.slice(0, 3), []);
+  const spotlight = useMemo(() => getDailySpotlightWords(3), []);
 
   return (
     <main className="min-h-screen bg-transparent px-4 py-10">
