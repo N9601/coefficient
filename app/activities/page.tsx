@@ -92,8 +92,9 @@ export default function ActivitiesPage() {
           <ActivityCard
             title="Sentence Forge"
             description="Turn a word into a sentence from a short prompt."
+            href="/forge"
             icon={<PencilLine className="h-6 w-6" />}
-            badge={{ label: 'Soon', tone: 'rose' }}
+            badge={{ label: 'Practice', tone: 'rose' }}
           />
           <ActivityCard
             title="Speed Drill"
@@ -106,4 +107,3 @@ export default function ActivitiesPage() {
     </main>
   );
 }
-
