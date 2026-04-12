@@ -1,80 +1,116 @@
 'use client';
 
-import { motion, useMotionValue, useTransform, useAnimation, PanInfo } from 'framer-motion';
+import Link from 'next/link';
+import { useMemo, useState } from 'react';
+import { CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
+import SwipeCard from '../../components/learn/SwipeCard';
+import { getDailyVariables } from '../../lib/dailyWords';
 
-// Changed to a relative path to bypass any Next.js alias routing issues.
-// Assuming SwipeCard.tsx is in /components/learn/ and types.ts is in the root.
-import { CoefficientWord } from '../../types';
+type SwipeDecision = 'got-it' | 'review';
 
-interface SwipeCardProps {
-  wordData: CoefficientWord;
-  onSwipeLeft: () => void;
-  onSwipeRight: () => void;
-}
+export default function LearnPage() {
+  const dailyWords = useMemo(() => getDailyVariables(), []);
+  const [index, setIndex] = useState(0);
+  const [decisions, setDecisions] = useState<Record<string, SwipeDecision>>({});
 
-export default function SwipeCard({ wordData, onSwipeLeft, onSwipeRight }: SwipeCardProps) {
-  const controls = useAnimation();
-  
-  const x = useMotionValue(0);
-  const rotate = useTransform(x, [-200, 200], [-15, 15]);
-  const leftGlowOpacity = useTransform(x, [-100, -20], [1, 0]);
-  const rightGlowOpacity = useTransform(x, [20, 100], [0, 1]);
+  const activeWord = dailyWords[index];
+  const complete = index >= dailyWords.length;
 
-  // Replaced 'any' with explicit types provided by Framer Motion and React
-  const handleDragEnd = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const swipeThreshold = 100;
-    
-    if (info.offset.x > swipeThreshold) {
-      await controls.start({ x: 500, opacity: 0, transition: { duration: 0.3 } });
-      onSwipeRight();
-    } else if (info.offset.x < -swipeThreshold) {
-      await controls.start({ x: -500, opacity: 0, transition: { duration: 0.3 } });
-      onSwipeLeft();
-    } else {
-      controls.start({ x: 0, y: 0, transition: { type: 'spring', stiffness: 300, damping: 20 } });
+  const handleDecision = (decision: SwipeDecision) => {
+    if (!activeWord) {
+      return;
     }
+
+    setDecisions((prev) => ({
+      ...prev,
+      [activeWord.id]: decision,
+    }));
+    setIndex((prev) => prev + 1);
   };
 
-  return (
-    <motion.div
-      drag="x"
-      dragConstraints={{ left: 0, right: 0 }}
-      onDragEnd={handleDragEnd}
-      style={{ x, rotate }}
-      animate={controls}
-      whileTap={{ scale: 0.95, cursor: "grabbing" }}
-      className="relative w-full max-w-md h-96 bg-zinc-900 border border-zinc-800 rounded-2xl p-8 flex flex-col justify-center cursor-grab shadow-2xl overflow-hidden"
-    >
-      <motion.div 
-        style={{ opacity: rightGlowOpacity }} 
-        className="absolute inset-0 border-4 border-emerald-500/50 rounded-2xl pointer-events-none" 
-      />
-      <motion.div 
-        style={{ opacity: leftGlowOpacity }} 
-        className="absolute inset-0 border-4 border-rose-500/50 rounded-2xl pointer-events-none" 
-      />
+  const gotItCount = Object.values(decisions).filter((value) => value === 'got-it').length;
+  const reviewCount = Object.values(decisions).filter((value) => value === 'review').length;
 
-      <div className="space-y-4 pointer-events-none">
-        <div className="flex justify-between items-baseline border-b border-zinc-800 pb-4">
-          <h2 className="text-5xl font-serif tracking-tight text-white">{wordData.word}</h2>
-          <span className="text-zinc-500 font-mono text-sm tracking-wider">{wordData.phonetic}</span>
-        </div>
-        
-        <p className="text-emerald-400/80 text-sm font-medium tracking-widest uppercase">
-          {wordData.partOfSpeech}
-        </p>
-        
-        <p className="text-zinc-300 text-lg leading-relaxed">
-          {wordData.definition}
-        </p>
-        
-        <div className="pt-4 mt-auto">
-          {/* Swapped raw quotes for HTML entities */}
-          <p className="text-zinc-500 italic text-sm">
-            &quot;{wordData.example}&quot;
-          </p>
-        </div>
+  return (
+    <main className="min-h-screen bg-gray-50 px-4 py-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium uppercase tracking-wide text-blue-600">Coefficient</p>
+              <h1 className="mt-1 text-3xl font-semibold text-gray-900">Swipe Deck</h1>
+              <p className="mt-2 text-sm text-gray-600">
+                Swipe right if you know it. Swipe left if you want to review it.
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Progress</p>
+              <p className="mt-1 text-xl font-semibold text-gray-900">
+                {Math.min(index + 1, dailyWords.length)} / {dailyWords.length}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="grid gap-8 lg:grid-cols-[1fr_320px]">
+          <div className="flex min-h-[480px] items-center justify-center rounded-2xl border border-gray-200 bg-white p-6 shadow-xl">
+            {!complete && activeWord ? (
+              <SwipeCard
+                key={activeWord.id}
+                wordData={activeWord}
+                onSwipeRight={() => handleDecision('got-it')}
+                onSwipeLeft={() => handleDecision('review')}
+              />
+            ) : (
+              <div className="w-full max-w-md rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
+                <CheckCircle2 className="mx-auto h-9 w-9 text-green-600" />
+                <h2 className="mt-3 text-2xl font-semibold text-gray-900">Deck Complete</h2>
+                <p className="mt-2 text-sm text-gray-600">
+                  Great run. Jump into the Lekto Matrix and test recall.
+                </p>
+                <Link
+                  href="/matrix"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
+                >
+                  <Sparkles className="h-4 w-4" />
+                  Start Lekto Matrix
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <aside className="space-y-4">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Session Stats</h3>
+              <div className="mt-4 grid gap-3">
+                <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3">
+                  <p className="text-xs uppercase tracking-wide text-green-700">Got it</p>
+                  <p className="text-2xl font-semibold text-green-700">{gotItCount}</p>
+                </div>
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
+                  <p className="text-xs uppercase tracking-wide text-red-700">Review</p>
+                  <p className="text-2xl font-semibold text-red-700">{reviewCount}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Need a reset?</h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setIndex(0);
+                  setDecisions({});
+                }}
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+              >
+                <RotateCcw className="h-4 w-4" />
+                Restart Deck
+              </button>
+            </div>
+          </aside>
+        </section>
       </div>
-    </motion.div>
+    </main>
   );
 }

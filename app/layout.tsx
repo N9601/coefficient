@@ -1,22 +1,15 @@
-import { Playfair_Display, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 
-// The Serif font for the main vocabulary words
-const playfair = Playfair_Display({ 
-  subsets: ['latin'], 
-  variable: '--font-playfair' 
-});
-
-// The clean Sans-Serif for the definitions
-const inter = Inter({ 
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-inter'
+  variable: '--font-inter',
 });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body className="bg-zinc-950 text-zinc-100 font-sans min-h-screen">
+    <html lang="en" className={inter.variable}>
+      <body className="min-h-screen bg-gray-50 text-gray-900 font-sans antialiased">
         {children}
       </body>
     </html>

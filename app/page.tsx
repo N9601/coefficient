@@ -1,38 +1,52 @@
 import Link from 'next/link';
+import { ArrowRight, BrainCircuit, Layers3, Target } from 'lucide-react';
 
 export default function LandingPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-zinc-950 px-4 relative overflow-hidden">
-      
-      {/* Subtle background glow to prevent it from looking completely flat */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none" />
-
-      <div className="z-10 flex flex-col items-center text-center space-y-16">
-        
-        {/* Main Hero Typography */}
-        <div className="space-y-6">
-          <h1 className="text-7xl md:text-9xl font-serif text-zinc-100 tracking-tighter leading-none">
-            WORDS<br/>MATTER.
+    <main className="min-h-screen bg-gray-50 px-4 py-10">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
+        <section className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xl">
+          <p className="text-sm font-medium uppercase tracking-wide text-blue-600">Coefficient</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
+            Memorize advanced vocabulary with a daily learning loop.
           </h1>
-          <p className="text-zinc-400 font-sans tracking-[0.2em] uppercase text-xs md:text-sm">
-            Coefficient: A Modern Vocabulary
+          <p className="mt-4 max-w-2xl text-base text-gray-600">
+            Swipe through five words, then lock retention with the Lekto Matrix. Fast sessions, measurable mastery.
           </p>
-        </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/learn"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
+            >
+              Start Today&apos;s Loop
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/matrix"
+              className="inline-flex items-center rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+            >
+              Jump to Matrix
+            </Link>
+          </div>
+        </section>
 
-        {/* The Call to Action Button */}
-        <Link 
-          href="/lexicon" 
-          className="group relative inline-flex items-center justify-center px-10 py-5 bg-transparent text-zinc-400 font-mono text-sm uppercase tracking-[0.2em] transition-colors duration-300 hover:text-white overflow-hidden"
-        >
-          <span className="relative z-10">Explore the Lexicon</span>
-          
-          {/* Static Border */}
-          <div className="absolute inset-0 border border-zinc-800 transition-colors duration-300 group-hover:border-zinc-500" />
-          
-          {/* Hover Fill Effect (Slides in from the left) */}
-          <div className="absolute inset-0 bg-white/[0.03] origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100" />
-        </Link>
-
+        <section className="grid gap-4 md:grid-cols-3">
+          <article className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+            <BrainCircuit className="h-5 w-5 text-blue-600" />
+            <h2 className="mt-3 text-lg font-semibold text-gray-900">Swipe Deck</h2>
+            <p className="mt-2 text-sm text-gray-600">Framer Motion swipe cards for rapid recognition and confidence tagging.</p>
+          </article>
+          <article className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+            <Layers3 className="h-5 w-5 text-blue-600" />
+            <h2 className="mt-3 text-lg font-semibold text-gray-900">Daily Variables</h2>
+            <p className="mt-2 text-sm text-gray-600">Deterministic five-word set so every day has a shared, consistent challenge.</p>
+          </article>
+          <article className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+            <Target className="h-5 w-5 text-blue-600" />
+            <h2 className="mt-3 text-lg font-semibold text-gray-900">Lekto Matrix</h2>
+            <p className="mt-2 text-sm text-gray-600">Wordle-style recall test with letter-state feedback and attempt tracking.</p>
+          </article>
+        </section>
       </div>
     </main>
   );

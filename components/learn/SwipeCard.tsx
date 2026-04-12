@@ -13,14 +13,13 @@ export default function SwipeCard({ wordData, onSwipeLeft, onSwipeRight }: Swipe
   const controls = useAnimation();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 200], [-10, 10]);
-  
-  // Opacity for the clean status badges
+
   const leftBadgeOpacity = useTransform(x, [-100, -20], [1, 0]);
   const rightBadgeOpacity = useTransform(x, [20, 100], [0, 1]);
 
-  const handleDragEnd = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+  const handleDragEnd = async (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     const swipeThreshold = 100;
-    
+
     if (info.offset.x > swipeThreshold) {
       await controls.start({ x: 500, opacity: 0, transition: { duration: 0.3 } });
       onSwipeRight();
@@ -40,10 +39,8 @@ export default function SwipeCard({ wordData, onSwipeLeft, onSwipeRight }: Swipe
       style={{ x, rotate }}
       animate={controls}
       whileTap={{ scale: 0.98, cursor: "grabbing" }}
-      // Updated to a clean, white, SaaS-style card with soft shadows
       className="relative w-full max-w-md bg-white border border-gray-200 rounded-2xl p-8 flex flex-col cursor-grab shadow-xl overflow-hidden"
     >
-      {/* Clean Status Badges (Instead of glowing borders) */}
       <motion.div 
         style={{ opacity: rightBadgeOpacity }} 
         className="absolute top-6 right-6 border-2 border-green-500 text-green-600 font-bold px-3 py-1 rounded-md transform rotate-12 pointer-events-none tracking-wider text-sm uppercase"
@@ -59,7 +56,6 @@ export default function SwipeCard({ wordData, onSwipeLeft, onSwipeRight }: Swipe
 
       <div className="space-y-5 pointer-events-none mt-4">
         <div>
-          {/* Changed to standard Sans-Serif font (Tailwind default) */}
           <h2 className="text-4xl font-bold text-gray-900 tracking-tight">{wordData.word}</h2>
           <span className="text-gray-500 font-mono text-sm block mt-1">{wordData.phonetic}</span>
         </div>
