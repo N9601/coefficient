@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, BarChart3, BrainCircuit, Layers3, Target } from 'lucide-react';
 import FloatingWords from '../components/landing/FloatingWords';
+import { WORD_BANK } from '../lib/wordBank';
 
 export default function LandingPage() {
   return (
@@ -22,6 +23,12 @@ export default function LandingPage() {
               </div>
             </div>
             <nav className="hidden items-center gap-2 sm:flex">
+              <Link
+                href="/library"
+                className="rounded-xl border border-gray-200 bg-white/70 px-3 py-2 text-sm font-medium text-gray-700 backdrop-blur transition hover:bg-white"
+              >
+                Library
+              </Link>
               <Link
                 href="/home"
                 className="rounded-xl border border-gray-200 bg-white/70 px-3 py-2 text-sm font-medium text-gray-700 backdrop-blur transition hover:bg-white"
@@ -67,6 +74,26 @@ export default function LandingPage() {
                   <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Session time</p>
                   <p className="mt-1 text-2xl font-semibold text-gray-900">10m</p>
                 </div>
+              </div>
+
+              <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Library Preview</p>
+                <p className="mt-2 text-sm text-gray-700">
+                  Browse <span className="font-semibold text-gray-900">{WORD_BANK.length}</span> words with meanings and synonyms.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {WORD_BANK.slice(0, 10).map((entry) => (
+                    <span
+                      key={entry.id}
+                      className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium uppercase tracking-wide text-gray-700"
+                    >
+                      {entry.word}
+                    </span>
+                  ))}
+                </div>
+                <Link className="mt-4 inline-flex text-sm font-semibold text-blue-700 hover:text-blue-800" href="/library">
+                  Explore the Library →
+                </Link>
               </div>
             </div>
 
