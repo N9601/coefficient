@@ -1,7 +1,14 @@
 import Link from 'next/link';
 import { BookOpenCheck, ChevronRight, Crosshair, House } from 'lucide-react';
+import { getDailyVariables } from '../../lib/dailyWords';
+import { WORD_BANK } from '../../lib/wordBank';
+
+const normalize = (value: string): string => value.toLowerCase().replace(/[^a-z]/g, '');
 
 export default function HomePage() {
+  const dailyWords = getDailyVariables();
+  const deckLength = dailyWords.length > 0 ? normalize(dailyWords[0].word).length : 0;
+
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-10">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
@@ -21,6 +28,32 @@ export default function HomePage() {
               <House className="h-4 w-4" />
               Landing
             </Link>
+          </div>
+        </section>
+
+        <section className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Today&apos;s Word Length</p>
+            <p className="mt-2 text-3xl font-semibold text-gray-900">{deckLength || '—'}</p>
+            <p className="mt-1 text-sm text-gray-600">Matrix guesses match this length.</p>
+          </div>
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Library Size</p>
+            <p className="mt-2 text-3xl font-semibold text-gray-900">{WORD_BANK.length}</p>
+            <p className="mt-1 text-sm text-gray-600">Seed words for daily decks.</p>
+          </div>
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Today&apos;s Deck</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {dailyWords.map((entry) => (
+                <span
+                  key={entry.id}
+                  className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium uppercase tracking-wide text-gray-700"
+                >
+                  {entry.word}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
