@@ -24,7 +24,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-2xl border border-gray-200 bg-white/80 p-8 shadow-xl backdrop-blur">
             <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">What it is</p>
             <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gray-900">A daily vocabulary loop</h2>
@@ -33,7 +33,7 @@ export default function AboutPage() {
               You move from recognition to recall to usage, one short session at a time.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+            <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">How to use</p>
               <div className="mt-4 space-y-3">
                 <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
@@ -51,10 +51,8 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Built by</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gray-900">
-              G Nandakishore Reddy
-            </h2>
+            <p className="mt-10 text-xs font-semibold uppercase tracking-wide text-gray-500">Built by</p>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gray-900">G Nandakishore Reddy</h2>
             <p className="mt-3 max-w-xl text-sm text-gray-600">
               Coefficient is designed to feel clicky, smooth, and practical: recognition, recall, then real usage.
             </p>
