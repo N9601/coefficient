@@ -2,19 +2,23 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { ArrowLeft, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Infinity, RotateCcw, Sparkles } from 'lucide-react';
 import SwipeCard from '../../components/learn/SwipeCard';
-import { getDailyVariables } from '../../lib/dailyWords';
+import { getDailyVariables, getDailyWordStream } from '../../lib/dailyWords';
 
 type SwipeDecision = 'got-it' | 'review';
 
 export default function LearnPage() {
+  const stream = useMemo(() => getDailyWordStream(), []);
   const dailyWords = useMemo(() => getDailyVariables(), []);
+  const [infiniteMode, setInfiniteMode] = useState(false);
   const [index, setIndex] = useState(0);
   const [decisions, setDecisions] = useState<Record<string, SwipeDecision>>({});
 
-  const activeWord = dailyWords[index];
-  const complete = index >= dailyWords.length;
+  const finiteDeck = dailyWords;
+  const deck = infiniteMode ? stream : finiteDeck;
+  const activeWord = deck.length > 0 ? deck[index % deck.length] : undefined;
+  const complete = !infiniteMode && index >= finiteDeck.length;
 
   const handleDecision = (decision: SwipeDecision) => {
     if (!activeWord) {
@@ -32,9 +36,9 @@ export default function LearnPage() {
   const reviewCount = Object.values(decisions).filter((value) => value === 'review').length;
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-10">
+    <main className="min-h-screen bg-transparent px-4 py-10">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
-        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+        <section className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-md backdrop-blur">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-sm font-medium uppercase tracking-wide text-blue-600">Coefficient</p>
@@ -43,15 +47,31 @@ export default function LearnPage() {
                 Swipe right if you know it. Swipe left if you want to review it.
               </p>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+            <div className="rounded-xl border border-gray-200 bg-white/80 px-4 py-3">
               <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Progress</p>
               <p className="mt-1 text-xl font-semibold text-gray-900">
-                {Math.min(index + 1, dailyWords.length)} / {dailyWords.length}
+                {infiniteMode ? index + 1 : Math.min(index + 1, finiteDeck.length)} / {infiniteMode ? '∞' : finiteDeck.length}
               </p>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                setInfiniteMode((v) => !v);
+                setIndex(0);
+                setDecisions({});
+              }}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${
+                infiniteMode
+                  ? 'border-blue-200 bg-blue-50 text-blue-800'
+                  : 'border-gray-200 bg-white/80 text-gray-700 hover:bg-white'
+              }`}
+            >
+              <Infinity className="h-4 w-4" />
+              Infinite
+            </button>
             <Link
               href="/home"
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-white"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Home
@@ -60,10 +80,10 @@ export default function LearnPage() {
         </section>
 
         <section className="grid gap-8 lg:grid-cols-[1fr_320px]">
-          <div className="flex min-h-[480px] items-center justify-center rounded-2xl border border-gray-200 bg-white p-6 shadow-xl">
+          <div className="flex min-h-[480px] items-center justify-center rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-xl backdrop-blur">
             {!complete && activeWord ? (
               <SwipeCard
-                key={activeWord.id}
+                key={`${activeWord.id}-${index}`}
                 wordData={activeWord}
                 onSwipeRight={() => handleDecision('got-it')}
                 onSwipeLeft={() => handleDecision('review')}
@@ -87,7 +107,7 @@ export default function LearnPage() {
           </div>
 
           <aside className="space-y-4">
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+            <div className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-md backdrop-blur">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Session Stats</h3>
               <div className="mt-4 grid gap-3">
                 <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3">
@@ -101,7 +121,7 @@ export default function LearnPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
+            <div className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-md backdrop-blur">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Need a reset?</h3>
               <button
                 type="button"
@@ -109,7 +129,7 @@ export default function LearnPage() {
                   setIndex(0);
                   setDecisions({});
                 }}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
               >
                 <RotateCcw className="h-4 w-4" />
                 Restart Deck

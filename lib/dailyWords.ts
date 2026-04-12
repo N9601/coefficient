@@ -50,6 +50,23 @@ export const getDailyVariables = (date: Date = new Date()): DailyVariables => {
   return rotateBank(seed, bucket).slice(0, DAILY_WORD_COUNT);
 };
 
+export const getDailyWordStream = (date: Date = new Date()): CoefficientWord[] => {
+  const seed = toDaySeed(date);
+  const groups = groupByLength(WORD_BANK);
+  const validLengths = Array.from(groups.entries())
+    .filter(([, list]) => list.length >= DAILY_WORD_COUNT)
+    .map(([length]) => length)
+    .sort((a, b) => a - b);
+
+  if (validLengths.length === 0) {
+    return rotateBank(seed, WORD_BANK);
+  }
+
+  const chosenLength = validLengths[seed % validLengths.length];
+  const bucket = groups.get(chosenLength) ?? WORD_BANK;
+  return rotateBank(seed, bucket);
+};
+
 export const getDailySecretWord = (dailyWords: DailyVariables, date: Date = new Date()): CoefficientWord => {
   const seed = toDaySeed(date);
   return dailyWords[seed % dailyWords.length];
