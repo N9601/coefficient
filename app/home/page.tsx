@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { BookOpenCheck, ChevronRight, Crosshair, House, LibraryBig, Sparkles, Wand2 } from 'lucide-react';
 import { getDailySpotlightWords, getDailyVariables } from '../../lib/dailyWords';
 import { WORD_BANK } from '../../lib/wordBank';
+import { formatCountPlus } from '../../lib/format';
 
 const normalize = (value: string): string => value.toLowerCase().replace(/[^a-z]/g, '');
 
@@ -43,7 +44,7 @@ export default function HomePage() {
           </div>
           <div className="rounded-2xl border border-emerald-200 bg-white/80 p-6 shadow-md backdrop-blur">
             <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Library Size</p>
-            <p className="mt-2 text-3xl font-semibold text-gray-900">{WORD_BANK.length}</p>
+            <p className="mt-2 text-3xl font-semibold text-gray-900">{formatCountPlus(WORD_BANK.length, 250)}</p>
             <p className="mt-1 text-sm text-gray-600">Seed words for daily decks.</p>
           </div>
           <div className="rounded-2xl border border-indigo-200 bg-white/80 p-6 shadow-md backdrop-blur">

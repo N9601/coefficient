@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowRight, BookOpenCheck, LibraryBig, Sparkles, Target } from 'lucide-react';
 import FloatingWords from '../components/landing/FloatingWords';
 import { WORD_BANK } from '../lib/wordBank';
+import { formatCountPlus } from '../lib/format';
 
 export default function LandingPage() {
   return (
@@ -84,7 +85,7 @@ export default function LandingPage() {
               <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
                 <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Library Preview</p>
                 <p className="mt-2 text-sm text-gray-700">
-                  Browse <span className="font-semibold text-gray-900">{WORD_BANK.length}</span> words with meanings and synonyms.
+                  Browse <span className="font-semibold text-gray-900">{formatCountPlus(WORD_BANK.length, 250)}</span> words with meanings and synonyms.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {WORD_BANK.slice(0, 10).map((entry) => (
