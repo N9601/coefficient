@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, BookOpenCheck, LibraryBig, Sparkles, Target } from 'lucide-react';
 import FloatingWords from '../components/landing/FloatingWords';
+import LiveStats from '../components/landing/LiveStats';
 import { WORD_BANK } from '../lib/wordBank';
 import { formatCountPlus } from '../lib/format';
 
@@ -68,19 +69,21 @@ export default function LandingPage() {
               </div>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-gray-200 bg-white px-4 py-3">
+                <div className="rounded-xl border border-blue-200 bg-gradient-to-br from-white to-blue-50 px-4 py-3 shadow-md">
                   <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Daily deck</p>
                   <p className="mt-1 text-2xl font-semibold text-gray-900">5</p>
                 </div>
-                <div className="rounded-xl border border-gray-200 bg-white px-4 py-3">
+                <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-50 px-4 py-3 shadow-md">
                   <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Recall tries</p>
                   <p className="mt-1 text-2xl font-semibold text-gray-900">6</p>
                 </div>
-                <div className="rounded-xl border border-gray-200 bg-white px-4 py-3">
+                <div className="rounded-xl border border-indigo-200 bg-gradient-to-br from-white to-indigo-50 px-4 py-3 shadow-md">
                   <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Session time</p>
                   <p className="mt-1 text-2xl font-semibold text-gray-900">10m</p>
                 </div>
               </div>
+
+              <LiveStats />
 
               <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
                 <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Library Preview</p>
@@ -149,12 +152,14 @@ export default function LandingPage() {
                   <div className="flex items-start justify-between gap-3">
                     <Sparkles className="h-5 w-5 text-rose-600" />
                     <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-rose-700">
-                      Soon
+                      Practice
                     </span>
                   </div>
                   <h2 className="mt-3 text-lg font-semibold text-gray-900">Sentence Forge</h2>
-                  <p className="mt-1 text-sm text-gray-600">Turn words into real usage with short prompts and feedback.</p>
-                  <p className="mt-3 text-xs font-medium uppercase tracking-wide text-gray-500">Coming soon</p>
+                  <p className="mt-1 text-sm text-gray-600">Write one good sentence. Get feedback. Repeat.</p>
+                  <Link className="mt-3 inline-flex text-sm font-semibold text-rose-700 hover:text-rose-800" href="/forge">
+                    Open Forge →
+                  </Link>
                 </div>
               </div>
             </div>
