@@ -31,6 +31,9 @@ export default function Footer() {
               <Link className="block text-gray-700 hover:text-gray-900" href="/library">
                 Library
               </Link>
+              <Link className="block text-gray-700 hover:text-gray-900" href="/about">
+                About
+              </Link>
             </div>
           </div>
 
@@ -50,10 +53,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Status</p>
-            <div className="mt-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-md">
-              <p className="text-sm font-semibold text-gray-900">v1 in progress</p>
-              <p className="mt-1 text-sm text-gray-600">New activities and better word data shipping continuously.</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Portfolio</p>
+            <div className="mt-3 space-y-2 text-sm">
+              <a className="block text-gray-700 hover:text-gray-900" href="https://github.com/N9601" target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              <Link className="block text-gray-700 hover:text-gray-900" href="/about">
+                About the builder
+              </Link>
             </div>
           </div>
         </div>
@@ -64,6 +71,9 @@ export default function Footer() {
             <Link className="text-gray-600 hover:text-gray-900" href="/">
               Landing
             </Link>
+            <Link className="text-gray-600 hover:text-gray-900" href="/about">
+              About
+            </Link>
             <Link className="text-gray-600 hover:text-gray-900" href="/library">
               Library
             </Link>
@@ -73,4 +83,3 @@ export default function Footer() {
     </footer>
   );
 }
-
