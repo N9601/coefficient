@@ -99,8 +99,9 @@ export default function ActivitiesPage() {
           <ActivityCard
             title="Speed Drill"
             description="Rapid-fire definitions for high reps in 3 minutes."
+            href="/drill"
             icon={<Zap className="h-6 w-6" />}
-            badge={{ label: 'Soon', tone: 'gray' }}
+            badge={{ label: 'Drill', tone: 'gray' }}
           />
         </section>
       </div>
