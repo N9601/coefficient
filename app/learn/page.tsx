@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
 import SwipeCard from '../../components/learn/SwipeCard';
 import { getDailyVariables } from '../../lib/dailyWords';
 
@@ -49,6 +49,13 @@ export default function LearnPage() {
                 {Math.min(index + 1, dailyWords.length)} / {dailyWords.length}
               </p>
             </div>
+            <Link
+              href="/home"
+              className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Home
+            </Link>
           </div>
         </section>
 

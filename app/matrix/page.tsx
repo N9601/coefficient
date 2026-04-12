@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { ArrowLeft, CircleCheckBig, RotateCcw } from 'lucide-react';
+import { ArrowLeft, CircleCheckBig, Home, RotateCcw } from 'lucide-react';
 import { getDailySecretWord, getDailyVariables } from '../../lib/dailyWords';
 import type { LetterState } from '../../types';
 
@@ -93,13 +93,22 @@ export default function MatrixPage() {
               <h1 className="mt-1 text-3xl font-semibold text-gray-900">Lekto Matrix</h1>
               <p className="mt-2 text-sm text-gray-600">Crack the hidden word from your daily swipe deck.</p>
             </div>
-            <Link
-              href="/learn"
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Deck
-            </Link>
+            <div className="flex gap-2">
+              <Link
+                href="/home"
+                className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+              >
+                <Home className="h-4 w-4" />
+                Home
+              </Link>
+              <Link
+                href="/learn"
+                className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Deck
+              </Link>
+            </div>
           </div>
         </section>
 
