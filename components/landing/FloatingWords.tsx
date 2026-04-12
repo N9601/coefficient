@@ -76,9 +76,10 @@ export default function FloatingWords({ seed }: { seed: number }) {
       const left = clamp(random(2, 98), 2, 98);
       const top = clamp(random(6, 94), 6, 94);
       const fontSize = Math.round(random(12, 26));
-      const opacity = Number(random(0.12, 0.24).toFixed(2));
+      // Slightly higher opacity so motion reads as "floating" without being distracting.
+      const opacity = Number(random(0.18, 0.32).toFixed(2));
       const delay = Number(random(0, 2.5).toFixed(2));
-      const duration = Number(random(6.5, 12).toFixed(2));
+      const duration = Number(random(7.5, 13.5).toFixed(2));
       const blur = rnd() < 0.35;
       return {
         id: `${word}-${index}-${Math.round(left * 10)}-${Math.round(top * 10)}`,
@@ -102,8 +103,9 @@ export default function FloatingWords({ seed }: { seed: number }) {
           initial={{ opacity: 0, y: 0, x: 0 }}
           animate={{
             opacity: item.opacity,
-            y: [0, -18, 0],
-            x: [0, 10, 0],
+            y: [0, -32, 0],
+            x: [0, 18, 0],
+            rotate: [-2, 2, -2],
           }}
           transition={{
             duration: item.duration,
@@ -117,7 +119,7 @@ export default function FloatingWords({ seed }: { seed: number }) {
             fontSize: `${item.fontSize}px`,
             filter: item.blur ? 'blur(0.4px)' : 'none',
           }}
-          className="absolute select-none whitespace-nowrap font-medium tracking-wide text-blue-950/90 mix-blend-multiply"
+          className="absolute select-none whitespace-nowrap font-medium tracking-wide text-blue-950/90 mix-blend-multiply drop-shadow-[0_10px_28px_rgba(37,99,235,0.18)]"
         >
           {item.word}
         </motion.span>
