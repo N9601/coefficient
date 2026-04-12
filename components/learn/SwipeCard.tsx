@@ -57,7 +57,9 @@ export default function SwipeCard({ wordData, onSwipeLeft, onSwipeRight }: Swipe
       <div className="space-y-5 pointer-events-none mt-4">
         <div>
           <h2 className="text-4xl font-bold text-gray-900 tracking-tight">{wordData.word}</h2>
-          <span className="text-gray-500 font-mono text-sm block mt-1">{wordData.phonetic}</span>
+          {wordData.phonetic ? (
+            <span className="text-gray-500 font-mono text-sm block mt-1">{wordData.phonetic}</span>
+          ) : null}
         </div>
         
         <span className="inline-block bg-blue-50 text-blue-700 text-xs font-semibold px-2.5 py-0.5 rounded uppercase tracking-wider">
@@ -65,14 +67,16 @@ export default function SwipeCard({ wordData, onSwipeLeft, onSwipeRight }: Swipe
         </span>
         
         <p className="text-gray-700 text-lg leading-relaxed">
-          {wordData.definition}
+          {wordData.definition || 'Definition coming soon.'}
         </p>
         
-        <div className="pt-4 mt-auto border-t border-gray-100">
-          <p className="text-gray-500 italic text-sm">
-            &quot;{wordData.example}&quot;
-          </p>
-        </div>
+        {wordData.example ? (
+          <div className="pt-4 mt-auto border-t border-gray-100">
+            <p className="text-gray-500 italic text-sm">
+              &quot;{wordData.example}&quot;
+            </p>
+          </div>
+        ) : null}
       </div>
     </motion.div>
   );
