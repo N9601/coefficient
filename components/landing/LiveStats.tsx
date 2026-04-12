@@ -1,11 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { getDailyVariables } from '../../lib/dailyWords';
-import { formatCountPlus } from '../../lib/format';
-import { WORD_BANK } from '../../lib/wordBank';
-
-const normalize = (value: string): string => value.toLowerCase().replace(/[^a-z]/g, '');
 
 const Stat = ({
   label,
@@ -36,18 +31,21 @@ const Stat = ({
   );
 };
 
-export default function LiveStats() {
-  const daily = getDailyVariables();
-  const wordLength = daily.length ? normalize(daily[0].word).length : 0;
-  const deckSize = daily.length;
-
+export default function LiveStats({
+  deckSize,
+  wordLength,
+  libraryLabel,
+}: {
+  deckSize: number;
+  wordLength: number;
+  libraryLabel: string;
+}) {
   return (
     <div className="mt-8 grid gap-3 sm:grid-cols-4">
       <Stat label="Today" value={`${deckSize} words`} tone="blue" />
       <Stat label="Word length" value={wordLength ? String(wordLength) : '—'} tone="indigo" />
       <Stat label="Recall tries" value="6" tone="emerald" />
-      <Stat label="Library" value={formatCountPlus(WORD_BANK.length, 250)} tone="rose" />
+      <Stat label="Library" value={libraryLabel} tone="rose" />
     </div>
   );
 }
-

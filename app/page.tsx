@@ -3,10 +3,14 @@ import Image from 'next/image';
 import { ArrowRight, BookOpenCheck, LibraryBig, Sparkles, Target } from 'lucide-react';
 import FloatingWords from '../components/landing/FloatingWords';
 import LiveStats from '../components/landing/LiveStats';
+import { getDailyVariables } from '../lib/dailyWords';
 import { WORD_BANK } from '../lib/wordBank';
 import { formatCountPlus } from '../lib/format';
 
 export default function LandingPage() {
+  const daily = getDailyVariables();
+  const wordLength = daily.length ? daily[0].word.replace(/[^a-z]/gi, '').length : 0;
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-gray-50">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(37,99,235,0.14),transparent_52%),radial-gradient(circle_at_85%_20%,rgba(16,185,129,0.12),transparent_48%),radial-gradient(circle_at_50%_100%,rgba(99,102,241,0.10),transparent_50%)]" />
@@ -83,7 +87,11 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <LiveStats />
+              <LiveStats
+                deckSize={daily.length || 5}
+                wordLength={wordLength}
+                libraryLabel={formatCountPlus(WORD_BANK.length, 250)}
+              />
 
               <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
                 <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Library Preview</p>
