@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Github, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -41,7 +41,7 @@ export default function AboutPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-black active:scale-[0.99]"
               >
-                <Github className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" />
                 Portfolio (GitHub)
               </a>
               <Link
@@ -87,4 +87,3 @@ export default function AboutPage() {
     </main>
   );
 }
-
