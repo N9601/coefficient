@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react';
 
 export default function AboutPage() {
@@ -27,6 +26,31 @@ export default function AboutPage() {
 
         <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-2xl border border-gray-200 bg-white/80 p-8 shadow-xl backdrop-blur">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">What it is</p>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gray-900">A daily vocabulary loop</h2>
+            <p className="mt-3 max-w-xl text-sm text-gray-600">
+              Coefficient helps you learn words in a way that transfers to real writing and conversation.
+              You move from recognition to recall to usage, one short session at a time.
+            </p>
+
+            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">How to use</p>
+              <div className="mt-4 space-y-3">
+                <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+                  <p className="text-sm font-semibold text-blue-900">Swipe Deck</p>
+                  <p className="mt-1 text-sm text-blue-800">Swipe right for Got it, left for Review. Build recognition fast.</p>
+                </div>
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                  <p className="text-sm font-semibold text-emerald-900">Lekto Matrix</p>
+                  <p className="mt-1 text-sm text-emerald-800">Test recall with a hidden word from the same deck.</p>
+                </div>
+                <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
+                  <p className="text-sm font-semibold text-rose-900">Sentence Forge</p>
+                  <p className="mt-1 text-sm text-rose-800">Write one sentence using a word. Make it sound natural.</p>
+                </div>
+              </div>
+            </div>
+
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Built by</p>
             <h2 className="mt-3 text-4xl font-semibold tracking-tight text-gray-900">
               G Nandakishore Reddy
@@ -55,30 +79,19 @@ export default function AboutPage() {
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-xl backdrop-blur">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">References</p>
-            <p className="mt-2 text-sm text-gray-600">
-              Inspired by premium SaaS layouts: clean surfaces, soft shadows, and confident spacing.
-            </p>
-            <div className="mt-4 grid gap-3">
-              <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-slate-950 to-slate-900 p-5 text-white shadow-md">
-                <p className="text-xs font-semibold uppercase tracking-wide text-white/70">Example</p>
-                <p className="mt-2 text-2xl font-semibold">Explore the workspace the way it was meant to be used.</p>
-                <p className="mt-2 text-sm text-white/70">
-                  A crisp hero container with clear calls to action.
-                </p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Why it works</p>
+            <div className="mt-4 space-y-3">
+              <div className="rounded-xl border border-gray-200 bg-white p-4">
+                <p className="text-sm font-semibold text-gray-900">Short sessions</p>
+                <p className="mt-1 text-sm text-gray-600">A little every day beats a lot once a week.</p>
               </div>
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <Image src="/coefficient-mark.svg" alt="" width={28} height={28} />
-                    <p className="text-sm font-semibold text-gray-900">Coefficient</p>
-                  </div>
-                  <div className="flex items-center gap-4 text-sm text-gray-600">
-                    <span>About</span>
-                    <span>Portfolio</span>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm text-gray-600">A simple topbar/footer style for fast navigation.</p>
+              <div className="rounded-xl border border-gray-200 bg-white p-4">
+                <p className="text-sm font-semibold text-gray-900">Recall over recognition</p>
+                <p className="mt-1 text-sm text-gray-600">The Matrix makes you retrieve the word, not just see it.</p>
+              </div>
+              <div className="rounded-xl border border-gray-200 bg-white p-4">
+                <p className="text-sm font-semibold text-gray-900">Usage makes it stick</p>
+                <p className="mt-1 text-sm text-gray-600">Sentence Forge turns “knowing” into “using”.</p>
               </div>
             </div>
           </div>
