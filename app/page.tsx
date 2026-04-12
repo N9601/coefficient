@@ -166,7 +166,7 @@ export default function LandingPage() {
           </section>
 
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white/70 p-4 text-sm text-gray-600 shadow-md backdrop-blur">
-            <p>Coefficient v1. Built for focused study.</p>
+            <p>Built for focused study.</p>
             <Link className="font-medium text-blue-700 hover:text-blue-800" href="/home">
               Enter App
             </Link>
