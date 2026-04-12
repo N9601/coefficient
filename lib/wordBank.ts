@@ -1468,6 +1468,72 @@ const MEANINGS: Record<string, Meaning> = {
     synonyms: ['instinctive', 'deep', 'gut'],
     example: 'He had a visceral reaction to the news.',
   },
+  articulate: {
+    partOfSpeech: 'adjective',
+    definition: 'able to express ideas clearly and effectively',
+    synonyms: ['eloquent', 'clear', 'expressive'],
+    example: 'She gave an articulate explanation of the concept.',
+  },
+  clarify: {
+    partOfSpeech: 'verb',
+    definition: 'to make something easier to understand',
+    synonyms: ['explain', 'illuminate', 'make clear'],
+    example: 'She clarified the instructions for the group.',
+  },
+  deliberate: {
+    partOfSpeech: 'adjective',
+    definition: 'done intentionally and thoughtfully',
+    synonyms: ['intentional', 'purposeful', 'careful'],
+    example: 'He made a deliberate choice to practice daily.',
+  },
+  empathize: {
+    partOfSpeech: 'verb',
+    definition: 'to understand and share the feelings of another',
+    synonyms: ['relate', 'understand', 'identify'],
+    example: 'She tried to empathize with a frustrated teammate.',
+  },
+  collaborate: {
+    partOfSpeech: 'verb',
+    definition: 'to work together toward a shared goal',
+    synonyms: ['cooperate', 'team up', 'work together'],
+    example: 'They collaborated to finish the presentation.',
+  },
+  contextualize: {
+    partOfSpeech: 'verb',
+    definition: 'to place something in context for better understanding',
+    synonyms: ['frame', 'situate', 'explain'],
+    example: 'He contextualized the quote with historical background.',
+  },
+  diplomatic: {
+    partOfSpeech: 'adjective',
+    definition: 'tactful in dealing with people and situations',
+    synonyms: ['tactful', 'politic', 'careful'],
+    example: 'She gave diplomatic feedback during the review.',
+  },
+  negotiate: {
+    partOfSpeech: 'verb',
+    definition: 'to discuss to reach an agreement',
+    synonyms: ['bargain', 'discuss', 'arrange'],
+    example: 'They negotiated a new deadline.',
+  },
+  persuade: {
+    partOfSpeech: 'verb',
+    definition: 'to convince someone to do or believe something',
+    synonyms: ['convince', 'influence', 'sway'],
+    example: 'He persuaded the group with a clear rationale.',
+  },
+  reiterate: {
+    partOfSpeech: 'verb',
+    definition: 'to say or do again for emphasis',
+    synonyms: ['repeat', 'restate', 'emphasize'],
+    example: 'She reiterated the main point at the end.',
+  },
+  synthesize: {
+    partOfSpeech: 'verb',
+    definition: 'to combine ideas into a whole',
+    synonyms: ['combine', 'integrate', 'merge'],
+    example: 'She synthesized the research into one narrative.',
+  },
 };
 
 const WORDS = Object.keys(MEANINGS);

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, BarChart3, BrainCircuit, Layers3, Target } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, BookOpenCheck, LibraryBig, Sparkles, Target } from 'lucide-react';
 import FloatingWords from '../components/landing/FloatingWords';
 import { WORD_BANK } from '../lib/wordBank';
 
@@ -14,12 +15,10 @@ export default function LandingPage() {
         <div className="mx-auto w-full max-w-6xl">
           <header className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white shadow-md">
-                C
-              </div>
+              <Image src="/coefficient-mark.svg" alt="Coefficient logo" width={36} height={36} priority />
               <div>
                 <p className="text-sm font-semibold tracking-tight text-gray-900">Coefficient</p>
-                <p className="text-xs text-gray-600">Modern vocabulary practice</p>
+                <p className="text-xs text-gray-600">Build vocabulary that shows up in real conversations</p>
               </div>
             </div>
             <nav className="hidden items-center gap-2 sm:flex">
@@ -28,6 +27,12 @@ export default function LandingPage() {
                 className="rounded-xl border border-gray-200 bg-white/70 px-3 py-2 text-sm font-medium text-gray-700 backdrop-blur transition hover:bg-white"
               >
                 Library
+              </Link>
+              <Link
+                href="/activities"
+                className="rounded-xl border border-gray-200 bg-white/70 px-3 py-2 text-sm font-medium text-gray-700 backdrop-blur transition hover:bg-white"
+              >
+                Activities
               </Link>
               <Link
                 href="/home"
@@ -40,24 +45,24 @@ export default function LandingPage() {
 
           <section className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="rounded-2xl border border-gray-200 bg-white/80 p-8 shadow-xl backdrop-blur">
-              <p className="text-sm font-medium uppercase tracking-wide text-blue-700">For GRE and SAT</p>
+              <p className="text-sm font-medium uppercase tracking-wide text-blue-700">For writing and communication</p>
               <h1 className="mt-3 text-4xl font-semibold tracking-tight text-gray-900 sm:text-6xl">
-                Drill advanced words.
-                <span className="text-blue-700"> Remember them.</span>
+                Learn better words.
+                <span className="text-blue-700"> Use them naturally.</span>
               </h1>
               <p className="mt-4 max-w-xl text-base text-gray-600 sm:text-lg">
-                A two-step daily loop built for retention: quick recognition first, then recall under pressure.
+                Short daily sessions that upgrade clarity, precision, and confidence in how you speak and write.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/home"
                   className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-md transition hover:bg-blue-700"
                 >
-                  Start Today&apos;s Loop
+                  Start Today&apos;s Session
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <span className="inline-flex items-center rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-600">
-                  No signup required for v1
+                  No signup required
                 </span>
               </div>
 
@@ -67,7 +72,7 @@ export default function LandingPage() {
                   <p className="mt-1 text-2xl font-semibold text-gray-900">5</p>
                 </div>
                 <div className="rounded-xl border border-gray-200 bg-white px-4 py-3">
-                  <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Matrix tries</p>
+                  <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Recall tries</p>
                   <p className="mt-1 text-2xl font-semibold text-gray-900">6</p>
                 </div>
                 <div className="rounded-xl border border-gray-200 bg-white px-4 py-3">
@@ -98,27 +103,57 @@ export default function LandingPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-xl backdrop-blur">
-              <p className="text-sm font-semibold text-gray-900">How it works</p>
+              <p className="text-sm font-semibold text-gray-900">Activities</p>
               <div className="mt-4 grid gap-4">
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
-                  <BrainCircuit className="h-5 w-5 text-blue-600" />
+                  <div className="flex items-start justify-between gap-3">
+                    <BookOpenCheck className="h-5 w-5 text-blue-600" />
+                    <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700">
+                      Daily
+                    </span>
+                  </div>
                   <h2 className="mt-3 text-lg font-semibold text-gray-900">Swipe Deck</h2>
-                  <p className="mt-1 text-sm text-gray-600">Mark each word as Got it or Review in seconds.</p>
+                  <p className="mt-1 text-sm text-gray-600">Fast recognition. Tag each word as Got it or Review.</p>
+                  <Link className="mt-3 inline-flex text-sm font-semibold text-blue-700 hover:text-blue-800" href="/learn">
+                    Open Deck →
+                  </Link>
                 </div>
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
-                  <Target className="h-5 w-5 text-blue-600" />
+                  <div className="flex items-start justify-between gap-3">
+                    <Target className="h-5 w-5 text-emerald-600" />
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                      Recall
+                    </span>
+                  </div>
                   <h2 className="mt-3 text-lg font-semibold text-gray-900">Lekto Matrix</h2>
-                  <p className="mt-1 text-sm text-gray-600">Recall the hidden word chosen from the same deck.</p>
+                  <p className="mt-1 text-sm text-gray-600">Wordle-style recall. Guess the hidden word from your deck.</p>
+                  <Link className="mt-3 inline-flex text-sm font-semibold text-emerald-700 hover:text-emerald-800" href="/matrix">
+                    Open Matrix →
+                  </Link>
                 </div>
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
-                  <Layers3 className="h-5 w-5 text-blue-600" />
-                  <h2 className="mt-3 text-lg font-semibold text-gray-900">Daily Variables</h2>
-                  <p className="mt-1 text-sm text-gray-600">Deterministic daily set for consistent practice.</p>
+                  <div className="flex items-start justify-between gap-3">
+                    <LibraryBig className="h-5 w-5 text-indigo-600" />
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-indigo-700">
+                      Explore
+                    </span>
+                  </div>
+                  <h2 className="mt-3 text-lg font-semibold text-gray-900">Word Library</h2>
+                  <p className="mt-1 text-sm text-gray-600">Search 200+ words with meanings, synonyms, and examples.</p>
+                  <Link className="mt-3 inline-flex text-sm font-semibold text-indigo-700 hover:text-indigo-800" href="/library">
+                    Browse Library →
+                  </Link>
                 </div>
                 <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-md">
-                  <BarChart3 className="h-5 w-5 text-blue-600" />
-                  <h2 className="mt-3 text-lg font-semibold text-gray-900">Measurable Progress</h2>
-                  <p className="mt-1 text-sm text-gray-600">Track what sticks and what needs repetition.</p>
+                  <div className="flex items-start justify-between gap-3">
+                    <Sparkles className="h-5 w-5 text-rose-600" />
+                    <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-rose-700">
+                      Soon
+                    </span>
+                  </div>
+                  <h2 className="mt-3 text-lg font-semibold text-gray-900">Sentence Forge</h2>
+                  <p className="mt-1 text-sm text-gray-600">Turn words into real usage with short prompts and feedback.</p>
+                  <p className="mt-3 text-xs font-medium uppercase tracking-wide text-gray-500">Coming soon</p>
                 </div>
               </div>
             </div>
