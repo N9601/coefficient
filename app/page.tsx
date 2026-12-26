@@ -7,7 +7,19 @@ import { getDailyVariables } from '../lib/dailyWords';
 import { WORD_BANK } from '../lib/wordBank';
 import { formatCountPlus } from '../lib/format';
 
+const toDaySeed = (date: Date): number => {
+  // UTC date string seed is stable across server/client for a given day.
+  const key = `${date.getUTCFullYear()}-${date.getUTCMonth() + 1}-${date.getUTCDate()}`;
+  let hash = 0;
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (hash << 5) - hash + key.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+};
+
 export default function LandingPage() {
+  const seed = toDaySeed(new Date());
   const daily = getDailyVariables();
   const wordLength = daily.length ? daily[0].word.replace(/[^a-z]/gi, '').length : 0;
 
@@ -15,7 +27,7 @@ export default function LandingPage() {
     <main className="relative min-h-screen overflow-hidden bg-gray-50">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(37,99,235,0.14),transparent_52%),radial-gradient(circle_at_85%_20%,rgba(16,185,129,0.12),transparent_48%),radial-gradient(circle_at_50%_100%,rgba(99,102,241,0.10),transparent_50%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.06)_1px,transparent_1px)] bg-[size:64px_64px] opacity-30" />
-      <FloatingWords />
+      <FloatingWords seed={seed} />
 
       <div className="relative px-4 py-10">
         <div className="mx-auto w-full max-w-6xl">
