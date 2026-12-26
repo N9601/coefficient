@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coefficient
 
-## Getting Started
+A vocabulary app built around short daily practice: recognise a word, recall it, then use it in a sentence.
 
-First, run the development server:
+![The swipe deck, one of the practice modes](docs/screenshot.png)
+
+## Practice modes
+
+| Mode | What you do |
+|------|-------------|
+| Swipe Deck | Go through 5 words a day. Swipe right if you know the word, left to review it. |
+| Lekto Matrix | Find a hidden word from today's deck in 6 guesses, with Wordle-style letter hints. |
+| Sentence Forge | Write a sentence with a word from a short prompt and get instant feedback. |
+| Speed Drill | Pick the correct definition, question after question, and watch your score. |
+| Word Library | Search 200+ words by name or length, with definitions, synonyms and examples. |
+
+## How it works
+
+- **The daily deck needs no server state.** The date is turned into a number that picks the words, so everyone gets the same deck on the same day (UTC).
+- **All five daily words have the same length,** so any of them is a valid guess in the Matrix.
+- **Repeated letters are scored properly in the Matrix.** Exact matches are counted first, then misplaced letters, and each letter in the answer is used only once.
+- **Sentence Forge checks form, not meaning.** It looks for a long enough sentence, end punctuation and the exact word.
+
+## Run it
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/N9601/coefficient.git
+cd coefficient
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. There are no accounts, API keys or database to set up.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other commands: `npm run build` for a production build, `npm run lint` to check the code.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
+```text
+app/          pages, one folder per practice mode
+components/   landing page, layout and swipe card
+lib/          word bank, daily deck and sentence checks
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Limits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Progress is not saved: scores and swipes reset when you reload the page.
+- There are no automated tests yet.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Built with
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Framer Motion.
